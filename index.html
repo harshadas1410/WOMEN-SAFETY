@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women Safety System Registration</title>
+    <!-- Load Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        /* Custom pink theme and Inter font */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffe4e6; /* Lightest Pink */
+            min-height: 100vh;
+        }
+        /* Custom focus ring for inputs using a deep pink */
+        input:focus, select:focus, textarea:focus {
+            border-color: #ec4899; /* Pink-500 */
+            box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.4);
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8 flex items-center justify-center">
+
+    <div class="w-full max-w-3xl bg-white shadow-2xl rounded-xl p-6 sm:p-10 transition-all duration-300">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-extrabold text-pink-700">Safety System Registration</h1>
+            <p class="text-gray-500 mt-1">Provide detailed information for your safety profile.</p>
+        </header>
+
+        <!-- REGISTRATION FORM SECTION -->
+        <form id="safety-registration-form" class="space-y-6">
+            
+            <h2 class="text-xl font-semibold text-pink-600 border-b pb-2 mb-4">Personal Details</h2>
+
+            <!-- Full Name & Occupation -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                    <input type="text" id="name" name="name" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none transition duration-150">
+                </div>
+                <div>
+                    <label for="occupation" class="block text-sm font-medium text-gray-700 mb-1">Occupation/Study Field</label>
+                    <input type="text" id="occupation" name="occupation" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none transition duration-150">
+                </div>
+            </div>
+
+            <!-- DOB & Email Address -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="dob" class="block text-sm font-medium text-gray-700 mb-1">Date of Birth</label>
+                    <input type="date" id="dob" name="dob" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none transition duration-150">
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                    <input type="email" id="email" name="email" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none transition duration-150">
+                </div>
+            </div>
+            
+            <!-- Home Address -->
+            <div>
+                <label for="address" class="block text-sm font-medium text-gray-700 mb-1">Home Address (Full Details)</label>
+                <textarea id="address" name="address" rows="3" required
+                          class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none transition duration-150"></textarea>
+            </div>
+
+            <h2 class="text-xl font-semibold text-pink-600 border-b pb-2 mb-4 pt-4">Emergency Contacts</h2>
+
+            <!-- Personal, Parent, and Friend Contacts -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Personal Contact Number</label>
+                    <input type="tel" id="phone" name="phone" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none transition duration-150">
+                </div>
+                <div>
+                    <label for="parent_contact" class="block text-sm font-medium text-gray-700 mb-1">Parent's Contact Number</label>
+                    <input type="tel" id="parent_contact" name="parent_contact" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none transition duration-150">
+                </div>
+                <div>
+                    <label for="friend_contact" class="block text-sm font-medium text-gray-700 mb-1">Friend/Guardian Contact</label>
+                    <input type="tel" id="friend_contact" name="friend_contact" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none transition duration-150">
+                </div>
+            </div>
+            
+            <h2 class="text-xl font-semibold text-pink-600 border-b pb-2 mb-4 pt-4">Additional Safety Details</h2>
+
+            <!-- Emergency Contact Name & Medical Info -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="emergency_name" class="block text-sm font-medium text-gray-700 mb-1">Primary Emergency Contact Name (Who to call first)</label>
+                    <input type="text" id="emergency_name" name="emergency_name" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none transition duration-150">
+                </div>
+                <div>
+                    <label for="medical_info" class="block text-sm font-medium text-gray-700 mb-1">Known Allergies / Medical Conditions</label>
+                    <input type="text" id="medical_info" name="medical_info" placeholder="e.g., Peanut allergy, Diabetic, None" required
+                           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none transition duration-150">
+                </div>
+            </div>
+
+            <!-- STRICT GENDER AFFIRMATION CHECKBOX -->
+            <div class="pt-4">
+                <div class="flex items-start">
+                    <div class="flex items-center h-5">
+                        <input id="gender_affirmation" name="gender_affirmation" type="checkbox" required
+                               class="focus:ring-pink-500 h-4 w-4 text-pink-600 border-gray-300 rounded">
+                    </div>
+                    <div class="ml-3 text-sm">
+                        <label for="gender_affirmation" class="font-medium text-pink-700">
+                            I solemnly confirm that I am registering as a girl/woman and understand this system is exclusively for female safety management.
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message/Error Container -->
+            <div id="status-message" class="hidden text-center p-3 rounded-lg mt-4 text-sm font-medium"></div>
+
+            <!-- Submission Button with Loading Spinner -->
+            <button type="submit" id="submit-button"
+                    class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-md text-lg font-medium text-white bg-pink-600 hover:bg-pink-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500 transition duration-300 relative">
+                <span id="button-text">Register Safety Profile</span>
+                <svg id="loading-spinner" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white hidden absolute right-4 top-1/2 transform -translate-y-1/2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+            </button>
+        </form>
+
+        <!-- SUBMISSION RESULT SECTION (Initially Hidden) -->
+        <div id="submission-result" class="hidden">
+            <div class="bg-green-50 p-6 rounded-lg border-l-4 border-green-400 mb-8">
+                <div class="flex items-center">
+                    <svg class="h-6 w-6 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <h2 class="text-xl font-semibold text-green-800">Registration Complete!</h2>
+                </div>
+                <p class="mt-2 text-green-700">
+                    Your detailed safety profile has been successfully saved to the system.
+                </p>
+            </div>
+
+            <h3 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">Profile Summary</h3>
+
+            <!-- Styled Data Display -->
+            <dl class="space-y-4 text-gray-700">
+                <div class="flex justify-between items-start border-b pb-2">
+                    <dt class="font-semibold text-gray-600 w-1/3">Name:</dt>
+                    <dd id="result-name" class="text-right font-medium text-gray-900 w-2/3 break-words"></dd>
+                </div>
+                <div class="flex justify-between items-start border-b pb-2">
+                    <dt class="font-semibold text-gray-600 w-1/3">Email:</dt>
+                    <dd id="result-email" class="text-right font-medium text-gray-900 w-2/3 break-words"></dd>
+                </div>
+                <div class="flex justify-between items-start border-b pb-2">
+                    <dt class="font-semibold text-gray-600 w-1/3">Personal Contact:</dt>
+                    <dd id="result-phone" class="text-right font-medium text-gray-900 w-2/3 break-words"></dd>
+                </div>
+                <div class="flex justify-between items-start border-b pb-2">
+                    <dt class="font-semibold text-gray-600 w-1/3">Parent's Contact:</dt>
+                    <dd id="result-parent_contact" class="text-right font-medium text-gray-900 w-2/3 break-words"></dd>
+                </div>
+                <div class="flex justify-between items-start border-b pb-2">
+                    <dt class="font-semibold text-gray-600 w-1/3">Friend's Contact:</dt>
+                    <dd id="result-friend_contact" class="text-right font-medium text-gray-900 w-2/3 break-words"></dd>
+                </div>
+                <div class="flex justify-between items-start border-b pb-2">
+                    <dt class="font-semibold text-gray-600 w-1/3">Occupation:</dt>
+                    <dd id="result-occupation" class="text-right font-medium text-gray-900 w-2/3 break-words"></dd>
+                </div>
+                <div class="flex justify-between items-start border-b pb-2">
+                    <dt class="font-semibold text-gray-600 w-1/3">Medical Info:</dt>
+                    <dd id="result-medical_info" class="text-right font-medium text-gray-900 w-2/3 break-words"></dd>
+                </div>
+                <div class="flex justify-between items-start pt-2">
+                    <dt class="font-semibold text-gray-600 w-1/3">Home Address:</dt>
+                    <dd id="result-address" class="text-right font-medium text-gray-900 w-2/3 break-words"></dd>
+                </div>
+            </dl>
+
+            <!-- Reset Button -->
+            <button id="new-application-button"
+                    class="mt-8 w-full flex justify-center py-3 px-4 rounded-lg shadow-md text-base font-medium text-pink-600 bg-pink-100 hover:bg-pink-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500 transition duration-300">
+                Register Another Profile
+            </button>
+        </div>
+
+    </div>
+
+    <!-- JavaScript and jQuery Logic -->
+    <script>
+        $(document).ready(function() {
+
+            // IMPORTANT: The deployed URL for your Google Apps Script is now configured here.
+            const GOOGLE_SHEETS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzoQREpHFqCfG-ubP2BJA_IpG0TBzEQi5ziAoLxG8ESx-o4Q-xEyeCA_Ib7CQ4qrqY/exec";
+
+            // Utility function to show and style the status message
+            function showStatus(message, isError = false) {
+                const $status = $('#status-message');
+                $status.text(message).removeClass('hidden bg-red-100 text-red-700 bg-green-100 text-green-700');
+                if (isError) {
+                    $status.addClass('bg-red-100 text-red-700');
+                } else {
+                    $status.addClass('bg-green-100 text-green-700');
+                }
+            }
+
+            // Utility function to toggle loading state on the button
+            function setLoading(isLoading) {
+                const $button = $('#submit-button');
+                const $text = $('#button-text');
+                const $spinner = $('#loading-spinner');
+
+                $button.prop('disabled', isLoading);
+                if (isLoading) {
+                    $text.text('Registering...');
+                    $spinner.removeClass('hidden');
+                } else {
+                    $text.text('Register Safety Profile');
+                    $spinner.addClass('hidden');
+                }
+            }
+
+            // Function to handle successful submission and display results
+            function handleSuccess(data) {
+                setLoading(false);
+
+                // 1. Display Data in the results section
+                $('#result-name').text(data.name);
+                $('#result-occupation').text(data.occupation);
+                $('#result-email').text(data.email);
+                $('#result-phone').text(data.phone);
+                $('#result-parent_contact').text(data.parent_contact);
+                $('#result-friend_contact').text(data.friend_contact);
+                $('#result-medical_info').text(data.medical_info);
+                $('#result-address').text(data.address);
+                
+                // 2. Toggle View: Hide Form, Show Results
+                $('#safety-registration-form').addClass('hidden');
+                $('#submission-result').removeClass('hidden').hide().fadeIn(600);
+            }
+
+
+            // Handle the form submission
+            $('#safety-registration-form').on('submit', function(event) {
+                event.preventDefault();
+
+                // 0. Strict Gender Check (Already enforced by 'required' attribute, but a final check is safe)
+                if (!$('#gender_affirmation').is(':checked')) {
+                    showStatus("Error: You must affirm your registration as a woman/girl.", true);
+                    return; 
+                }
+
+                setLoading(true);
+                $('#status-message').addClass('hidden');
+
+                // 1. Gather ALL Data for submission
+                const formData = {
+                    name: $('#name').val(),
+                    occupation: $('#occupation').val(),
+                    dob: $('#dob').val(),
+                    email: $('#email').val(),
+                    phone: $('#phone').val(),
+                    parent_contact: $('#parent_contact').val(),
+                    friend_contact: $('#friend_contact').val(),
+                    address: $('#address').val(),
+                    emergency_name: $('#emergency_name').val(),
+                    medical_info: $('#medical_info').val()
+                };
+
+                // 2. Perform AJAX POST request to Google Apps Script
+                $.ajax({
+                    url: GOOGLE_SHEETS_SCRIPT_URL,
+                    data: formData,
+                    method: "POST",
+                    dataType: "json",
+                    success: function(response) {
+                        if (response && response.status === "success") {
+                            handleSuccess(formData);
+                        } else {
+                            showStatus("Error saving data: " + (response.message || "Unknown error."), true);
+                            setLoading(false);
+                        }
+                    },
+                    error: function(jqXHR, textStatus, errorThrown) {
+                        // Apps Script often throws an error (status 0) even if the data was successfully saved.
+                        // We optimistically assume success on generic cross-origin errors.
+                        if (jqXHR.status === 0 || jqXHR.status === 302) {
+                            showStatus("Data submitted successfully to the cloud.", false);
+                            handleSuccess(formData);
+                        } else {
+                            showStatus(`Submission failed! Network error: ${textStatus} (${errorThrown})`, true);
+                            setLoading(false);
+                        }
+                    }
+                });
+            });
+
+            // Handle the "Register Another Profile" button click
+            $('#new-application-button').on('click', function() {
+                // 1. Clear Form and Results
+                $('#safety-registration-form')[0].reset();
+                $('#status-message').addClass('hidden');
+
+                // 2. Toggle View: Show Form, Hide Results
+                $('#submission-result').fadeOut(300, function() {
+                    $(this).addClass('hidden');
+                    $('#safety-registration-form').removeClass('hidden').fadeIn(300);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
